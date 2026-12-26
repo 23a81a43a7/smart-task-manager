@@ -1,17 +1,13 @@
-# Render service configuration for Smart Task Manager AI (Node.js/TypeScript)
-# This replaces the auto-detected configuration that was failing with ts-node
+# Render service configuration for Smart Task Manager AI (Node.js/TypeScript Backend)
 
 services:
   - type: web
     name: smart-task-manager
     env: node
-    buildCommand: "npm install"
-    startCommand: "npm run build && npm run start"
+    rootDir: server
+    buildCommand: "npm install && npm run build"
+    startCommand: "npm start"
     nodeVersion: 22
     envVars:
       - key: GEMINI_API_KEY
         fromSecret: GEMINI_API_KEY
-    plan:
-      # Use tsx for faster TypeScript execution instead of ts-node
-      # This avoids the "Cannot read properties of undefined (reading 'fileExists')" error
-      # in Render's environment
